@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Lucas — CZK English</title>
+
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=jqbTHYALin_M6BKjyQLd2SGXy6YS0X730vBsmkYtWkZq4mGfz20Vibou7B9-IKZY7WddwdHUEinzJ1cDL1nUasoMcnv8NKt4sMMgeZB7LxMCGTrr-xOpIeVktDegviYxVhm5D18hLRAJ4Xt2hc2zo-2b99LFW5OP7O7VPtb3JOcBXFBCmxAJotFgnuuu27LsU8ecbQCR3_y26-5DF0Ay93jR5JZ5_fEzQDwlBKJP2AarsaZDdsS8vZLkMbxWV8hmBpN_PV0a1-FuRtHT4YKmVA" charset="UTF-8"></script><style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Must, May, Might e Be Able To</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Lucas &nbsp;•&nbsp;
+            <strong>Data:</strong> 31/03/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula sobre modal verbs e possibilidades, com foco em <strong>must</strong>, <strong>may</strong>, <strong>might</strong> e <strong>be able to</strong> para revisão.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, trabalhamos principalmente o uso de <strong>must</strong>, <strong>may</strong> e <strong>might</strong> para falar de
+              <strong>possibilidade, conclusão e probabilidade</strong>. O foco não foi o uso de <em>must</em> como obrigação, mas sim em frases como
+              <em>He must be tired</em>, quando há indícios de que algo provavelmente é verdade.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Também estudamos a estrutura <strong>be able to</strong> combinada com esses modais, em exemplos como
+              <em>might be able to change the tire</em> e <em>must not be able to hear</em>, observando quando a frase expressa apenas uma possibilidade
+              e quando ela mostra uma conclusão baseada em evidências do contexto.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Ao longo da explicação, revisamos a ideia de <strong>base form</strong> depois dos modais, especialmente com o verbo
+              <em>be</em>, e diferenciamos expressões como <em>probably</em>, <em>most likely</em>, <em>maybe</em> e <em>must</em>.
+              Lucas participou tentando construir frases, comparar estruturas e justificar escolhas com base no contexto.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              No fim, fizemos exercícios aplicados com frases de interpretação, em que era necessário decidir entre
+              <strong>must / must not</strong> e <strong>may / might / might not be able to</strong>, sempre pensando se havia uma conclusão forte
+              ou apenas uma possibilidade. Foi uma aula mais gramatical e analítica, com bastante raciocínio.
+            </p>
+</div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>must</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) deve / provavelmente</em><br>
+                <small>He must be tired.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>be able to</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) conseguir / ser capaz de</em><br>
+                <small>She might be able to help.</small>
+              </p>
+            </div>
+</div>
+        </section>
+
+        <!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Estruturas principais</h3>
+            <ul>
+              <li><strong>must + base form</strong> – deve / provavelmente (conclusão forte)</li>
+              <li><strong>must not + base form</strong> – provavelmente não</li>
+              <li><strong>may + base form</strong> – talvez / pode ser que</li>
+              <li><strong>might + base form</strong> – talvez / possibilidade</li>
+              <li><strong>be able to</strong> – conseguir / ser capaz de</li>
+              <li><strong>might be able to</strong> – talvez consiga</li>
+              <li><strong>must be able to</strong> – provavelmente consegue / deve conseguir</li>
+              <li><strong>must not be able to</strong> – provavelmente não consegue</li>
+            </ul>
+
+            <h3>Vocabulário e expressões da aula</h3>
+            <ul>
+              <li><strong>base form</strong> – forma base do verbo</li>
+              <li><strong>probably</strong> – provavelmente</li>
+              <li><strong>most likely</strong> – muito provavelmente</li>
+              <li><strong>maybe</strong> – talvez</li>
+              <li><strong>traffic</strong> – trânsito</li>
+              <li><strong>runner</strong> – corredor(a)</li>
+              <li><strong>terrific</strong> – ótimo(a), excelente</li>
+              <li><strong>aware</strong> – ciente, ligado</li>
+              <li><strong>hear</strong> – ouvir</li>
+              <li><strong>change the tire</strong> – trocar o pneu</li>
+              <li><strong>park</strong> – estacionar</li>
+              <li><strong>haircut</strong> – corte de cabelo</li>
+              <li><strong>schedule</strong> – agenda / programar</li>
+            </ul>
+
+            <h3>Ideias trabalhadas em contexto</h3>
+            <ul>
+              <li><strong>Something is probably true</strong> – algo provavelmente é verdade</li>
+              <li><strong>It is a possibility</strong> – é uma possibilidade</li>
+              <li><strong>Draw a conclusion</strong> – tirar uma conclusão</li>
+              <li><strong>Use evidence from the situation</strong> – usar evidências da situação</li>
+            </ul>
+</div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>You must be tired this morning.</li>
+              <li>He must be here by now.</li>
+              <li>They must be in traffic.</li>
+              <li>Maybe he will arrive on time.</li>
+              <li>I may be a little late tomorrow.</li>
+              <li>I might not recognize Kate.</li>
+              <li>She must not be able to hear the phone.</li>
+              <li>I might be able to change the tire of my car.</li>
+              <li>We must be able to park here.</li>
+              <li>I need a haircut this afternoon.</li>
+            </ul>
+</div>
+        </section>
+
+        <!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Must</strong> nem sempre indica obrigação. Nesta aula, usamos <strong>must + verbo base</strong> para mostrar uma
+              <strong>conclusão provável</strong>, como em <em>He must be tired</em>.</li>
+              <li>Depois de <strong>must / may / might</strong>, usamos o verbo na <strong>forma base</strong>: <em>must be</em>, <em>might go</em>,
+              <em>may arrive</em>. Não usamos formas conjugadas como <em>must is</em> ou <em>must was</em>.</li>
+              <li><strong>Most likely</strong> é uma expressão fixa. Não deve ser misturada com <em>must</em> na mesma posição.
+              Ex.: <em>They are most likely in traffic</em> ou <em>They must be in traffic</em>.</li>
+              <li><strong>Must not</strong> aqui não foi trabalhado como proibição, mas como conclusão negativa:
+              <em>She must not be able to hear</em> = ela provavelmente não consegue ouvir.</li>
+              <li>Com <strong>be able to</strong>, a estrutura correta é:
+              <em>may/might/must + be able to + verbo</em>. Ex.: <em>I might be able to change the tire</em>.</li>
+              <li><strong>Maybe</strong> costuma aparecer no início da frase. Já <strong>must</strong>, <strong>may</strong> e <strong>might</strong>
+              entram na estrutura verbal da sentença.</li>
+              <li><strong>Terrific</strong> não significa “terrível”. Na frase estudada, o sentido era <strong>ótimo / excelente</strong>.</li>
+              <li>O entendimento da frase sempre dependia do <strong>contexto</strong>. Antes de completar com o modal, foi necessário observar se a frase mostrava
+              uma evidência forte ou apenas uma possibilidade.</li>
+            </ul>
+</div>
+        </section>
+        <!-- ✅ FIM DA NOVA SEÇÃO -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <!-- Transcrição sem link (apenas botão) -->
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <!-- Vídeo da aula com o link que você mandou -->
+            <a
+              class="media-btn"
+              href="https://youtu.be/q2k4zO-Z9vg"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">68%</span></td>
+                <td class="talk-time">~34 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Lucas</span></td>
+                <td><span class="talk-percent">32%</span></td>
+                <td class="talk-time">~16 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ===== FIM TABELA ===== -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+            <p style="margin:6px 0 0 0;">
+              <a
+                href="#"
+                class="btn secondary"
+                style="padding:8px 12px;border-radius:8px;font-weight:700;"
+              >
+                📘 Revisar conteúdo da aula
+              </a>
+            </p>
+</div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
